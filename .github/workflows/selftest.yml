@@ -49,6 +49,19 @@ jobs:
           py -m pip install -q pywinpty
           py .github\win_console.py
           exit $LASTEXITCODE
+      - name: 윈도에서 설명서의 순서 그대로(압축을 풀고, PowerShell 5.1에서 설치하고, 견본을 만든다)
+        if: always() && runner.os == 'Windows' && matrix.python == '3.13'
+        shell: pwsh
+        run: |
+          git archive --prefix=hangul-docs/ -o "$env:RUNNER_TEMP\h.zip" HEAD
+          Expand-Archive "$env:RUNNER_TEMP\h.zip" "$env:USERPROFILE\.claude\skills"
+          $readme = Get-Content README.md -Raw
+          $setup = 'py "$env:USERPROFILE\.claude\skills\hangul-docs\hangul.py" setup'
+          $block = [regex]::Match($readme, '윈도\(PowerShell\):\s+```\s*(.+?)```', 'Singleline').Groups[1].Value
+          if (-not $block -or -not $readme.Contains($setup)) { throw '설명서에서 명령을 찾지 못함' }
+          "$setup`n$block" | Set-Content -Encoding utf8BOM "$env:RUNNER_TEMP\readme.ps1"
+          powershell -ExecutionPolicy Bypass -File "$env:RUNNER_TEMP\readme.ps1"
+          foreach ($f in '견본양식.미리보기.pdf', '견본보고서.미리보기.pdf') { if (-not (Test-Path "$env:USERPROFILE\$f")) { throw "만들지 못함: $f" } }
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'result-${{ matrix.os }}-${{ matrix.python }}', path: "홍 길동/견본*\n홍 길동/*.txt" }
