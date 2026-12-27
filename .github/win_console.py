@@ -3,7 +3,7 @@ import json, os, subprocess, sys, tempfile, threading, time
 from winpty import PtyProcess
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 home = os.path.join(tempfile.mkdtemp(), '내 정보')
-env = dict(os.environ, HANGUL_DOCS_HOME=home)
+env = dict(os.environ, HANGUL_HAJIN_HOME=home)
 p = PtyProcess.spawn(['cmd', '/c', 'chcp 949 & py hangul.py profile ask'], cwd=root, env=env, dimensions=(40, 160))
 said = []
 def listen():

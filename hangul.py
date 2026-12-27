@@ -48,7 +48,7 @@ COMMANDS = {
 READS = {'inspect': 1, 'map': 1, 'fill': 1, 'unnest': 1, 'sign': 1, 'check': 1, 'diff': 2, 'pdf': 1, 'memos': 1, 'convert': 1, 'proof': 1, 'like': 1}      # 명령 뒤에 오는 한글 파일의 수
 GOSU_COMMANDS = {'new': None, 'like': 'like', 'read': 'extract', 'proof': 'check_all'}
 TESTS = [['hwpx_fill.py', 'selftest'], ['hwpx_form.py', 'selftest'], ['hwpx_memos.py', '--selftest'], ['hwpx_diff.py', '--selftest'], ['test_unnest.py'], ['test_check.py'], ['test_my_info.py'], ['test_toc.py'], ['test_entry.py']]
-DEBUG = os.environ.get('HANGUL_DOCS_DEBUG') == '1'         # 파이썬 오류를 줄이지 않고 그대로 본다
+DEBUG = os.environ.get('HANGUL_HAJIN_DEBUG') == '1'         # 파이썬 오류를 줄이지 않고 그대로 본다
 
 # rhwp(https://github.com/edwardkim/rhwp, MIT)의 시험한 판. 확인값은 그 판의 SHA256SUMS.txt와 같다. 다르면 설치하지 않는다.
 RHWP = 'v0.9.1'
@@ -81,7 +81,7 @@ def gosu(args, **kw):
 def brief(text):
     """도구가 생각하지 못한 오류로 멈췄으면 파이썬 오류 더미를 한 줄로 줄인다."""
     at = text.find('Traceback (most recent call last)')
-    return text if DEBUG or at < 0 else f'{text[:at]}생각하지 못한 오류로 멈춤: {text.strip().splitlines()[-1][:300]}\n자세히 보려면 환경 변수 HANGUL_DOCS_DEBUG=1을 주고 다시 실행한다\n'
+    return text if DEBUG or at < 0 else f'{text[:at]}생각하지 못한 오류로 멈춤: {text.strip().splitlines()[-1][:300]}\n자세히 보려면 환경 변수 HANGUL_HAJIN_DEBUG=1을 주고 다시 실행한다\n'
 
 
 def shown(run, args, need=None, short=brief):
@@ -216,7 +216,7 @@ def install_rhwp():
         pack = os.path.join(t, name)
         if not download(f'https://github.com/edwardkim/rhwp/releases/download/{RHWP}/rhwp-{RHWP}-{name}', pack): return 'rhwp를 내려받지 못함'
         with open(pack, 'rb') as f: got = hashlib.sha256(f.read()).hexdigest()
-        if got != RHWP_SHA256[name]: raise SystemExit(f'멈춤: 받은 rhwp의 확인값이 정해 둔 값과 다름. 설치하지 않았다. 잠시 뒤 다시 해도 같으면 이 도구를 준 사람에게 알린다\n받은 값 {got}')
+        if got != RHWP_SHA256[name]: raise SystemExit(f'멈춤: 받은 rhwp의 확인값이 정해 둔 값과 다름. 설치하지 않았다. 잠시 뒤 다시 해도 같으면 https://github.com/HAJINLEE02/Hangul-Hajin/issues 에 알린다\n받은 값 {got}')
         out = os.path.join(t, 'out')
         shutil.unpack_archive(pack, out)
         try:
@@ -264,7 +264,7 @@ def setup():
 
 def selftest(everything=False):
     """양식 도구의 시험과, 새 문서 하나를 만들어 쪽을 채우고 점검하는 시험. everything이면 hangeul-gosu의 자체 시험(20초쯤)도 돌린다."""
-    os.environ['HANGUL_DOCS_HOME'] = os.path.join(HERE, '.tools', 'no-profile')      # 시험이 사용자의 내 정보를 읽지 않게
+    os.environ['HANGUL_HAJIN_HOME'] = os.path.join(HERE, '.tools', 'no-profile')      # 시험이 사용자의 내 정보를 읽지 않게
     say, jobs = dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace'), [(t[0], lambda t=t: script(t, **say)) for t in TESTS]
     if os.path.exists(FULL): jobs += [('새 문서 만들기', lambda: new_doc_test(say)), ('예시 모양으로 만들기', lambda: gosu([os.path.join(SCRIPTS, 'test_like.py')], **say))]
     if everything and os.path.exists(FULL): jobs.append(('hangeul-gosu', lambda: gosu([os.path.join(GOSU, 'tools', 'selftest.py')], **say)))
@@ -321,4 +321,4 @@ if __name__ == '__main__':
     except KeyboardInterrupt: print('\n멈춤', file=sys.stderr); sys.exit(130)
     except Exception as e:                                # 이 파일 안에서 난 생각하지 못한 오류(디스크가 찼거나 권한이 없음 등)
         if DEBUG: raise
-        print(f'생각하지 못한 오류로 멈춤: {e.__class__.__name__}: {e}\n자세히 보려면 환경 변수 HANGUL_DOCS_DEBUG=1을 주고 다시 실행한다', file=sys.stderr); sys.exit(1)
+        print(f'생각하지 못한 오류로 멈춤: {e.__class__.__name__}: {e}\n자세히 보려면 환경 변수 HANGUL_HAJIN_DEBUG=1을 주고 다시 실행한다', file=sys.stderr); sys.exit(1)

@@ -5,13 +5,13 @@
   hangul.py profile set 정보.json      {"성명": "…"} 파일의 항목을 더한다. 빈 글("")이면 그 항목을 지운다
   hangul.py profile sign 서명.png      서명 그림을 저장한다(sign --me가 쓴다)
 
-저장하는 곳: 홈 폴더의 .hangul-docs(환경 변수 HANGUL_DOCS_HOME으로 바꾼다). 스킬 폴더 밖이라 스킬을 다시 설치하거나 남에게 줘도 함께 가지 않는다.
+저장하는 곳: 홈 폴더의 .hangul-hajin(환경 변수 HANGUL_HAJIN_HOME으로 바꾼다). 스킬 폴더 밖이라 스킬을 다시 설치하거나 남에게 줘도 함께 가지 않는다.
 계좌번호, 카드번호, 비밀번호, 주민등록번호 뒷자리는 저장하지 않는다. 그런 값이 하나라도 있으면 저장도 채우기도 멈춘다.
 저장한 값은 도구가 찍는 글에서 {{내:항목}}으로 보인다(hide).
 """
 import functools, json, os, re, sys, unicodedata
 
-HOME = os.environ.get('HANGUL_DOCS_HOME') or os.path.join(os.path.expanduser('~'), '.hangul-docs')
+HOME = os.environ.get('HANGUL_HAJIN_HOME') or os.path.join(os.path.expanduser('~'), '.hangul-hajin')
 PATH, SIGN = os.path.join(HOME, 'profile.json'), os.path.join(HOME, 'sign.png')
 ALIASES = {                                                   # 항목: 양식에서 같은 뜻으로 쓰는 이름 칸
     '성명': ['성명', '이름', '성함', '신청인', '신청자', '지원자', '신청인성명', '신청자성명', '지원자성명', '작성자성명', '참가자성명', '학생성명', '본인성명', '신청인명', '신청자명', '지원자명', '참가자명', '학생명', '학생이름'], '영문성명': ['영문성명', '영문이름', '성명(영문)', '이름(영문)'], '한자성명': ['한자성명', '성명(한자)', '이름(한자)'],

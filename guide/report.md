@@ -118,7 +118,7 @@
 
 ## 문서별 규칙 틀
 
-두 번 넘게 고칠 문서면 홈 폴더의 `.hangul-docs/docs/<문서 이름>.md`에 이 틀로 만든다. 환경 변수 `HANGUL_DOCS_HOME`이 있으면 `.hangul-docs` 대신 그 폴더를 쓴다. 개인정보는 적지 않는다.
+두 번 넘게 고칠 문서면 홈 폴더의 `.hangul-hajin/docs/<문서 이름>.md`에 이 틀로 만든다. 환경 변수 `HANGUL_HAJIN_HOME`이 있으면 `.hangul-hajin` 대신 그 폴더를 쓴다. 개인정보는 적지 않는다.
 
 ```markdown
 # <문서 이름>

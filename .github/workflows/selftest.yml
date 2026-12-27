@@ -2,24 +2,21 @@ name: selftest
 on:
   push:
   workflow_dispatch:
-    inputs:
-      os: { description: '시험할 컴퓨터(JSON 목록)', default: '["windows-latest","ubuntu-latest","macos-latest"]' }
 permissions: { contents: read }
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        # 비공개 저장소에서는 맥의 사용 시간이 10배로 계산된다. 맥은 손으로 돌릴 때만 넣는다
-        os: ${{ fromJSON(inputs.os || '["windows-latest","ubuntu-latest"]') }}
+        os: [windows-latest, ubuntu-latest, macos-latest]
         python: ['3.10', '3.13']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     # 한글과 빈칸이 든 경로에서 돌린다(윈도의 사용자 폴더 이름이 한글인 사람이 많다)
-    defaults: { run: { working-directory: '홍 길동/hangul-docs' } }
+    defaults: { run: { working-directory: '홍 길동/hangul-hajin' } }
     steps:
       - uses: actions/checkout@v7
-        with: { path: '홍 길동/hangul-docs' }
+        with: { path: '홍 길동/hangul-hajin' }
       - uses: actions/setup-python@v7
         with: { python-version: '${{ matrix.python }}' }
       - run: python hangul.py setup
@@ -53,10 +50,10 @@ jobs:
         if: always() && runner.os == 'Windows' && matrix.python == '3.13'
         shell: pwsh
         run: |
-          git archive --prefix=hangul-docs/ -o "$env:RUNNER_TEMP\h.zip" HEAD
+          git archive --prefix=hangul-hajin/ -o "$env:RUNNER_TEMP\h.zip" HEAD
           Expand-Archive "$env:RUNNER_TEMP\h.zip" "$env:USERPROFILE\.claude\skills"
           $readme = Get-Content README.md -Raw
-          $setup = 'py "$env:USERPROFILE\.claude\skills\hangul-docs\hangul.py" setup'
+          $setup = 'py "$env:USERPROFILE\.claude\skills\hangul-hajin\hangul.py" setup'
           $block = [regex]::Match($readme, '윈도\(PowerShell\):\s+```\s*(.+?)```', 'Singleline').Groups[1].Value
           if (-not $block -or -not $readme.Contains($setup)) { throw '설명서에서 명령을 찾지 못함' }
           "$setup`n$block" | Set-Content -Encoding utf8BOM "$env:RUNNER_TEMP\readme.ps1"

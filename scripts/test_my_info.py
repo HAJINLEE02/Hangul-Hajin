@@ -1,7 +1,7 @@
 """시험: 내 정보는 본인 칸 하나에만 들어가고, 저장하면 안 되는 값은 막힌다."""
 import json, os, re, stat, subprocess, sys, tempfile, unicodedata, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-work = tempfile.mkdtemp(); os.environ['HANGUL_DOCS_HOME'] = os.path.join(work, '내 정보')
+work = tempfile.mkdtemp(); os.environ['HANGUL_HAJIN_HOME'] = os.path.join(work, '내 정보')
 sys.path.insert(0, HERE)
 import hwpx_fill, hwpx_form, kit, my_info
 

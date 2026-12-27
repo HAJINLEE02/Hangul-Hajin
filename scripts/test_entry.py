@@ -36,7 +36,7 @@ with hangul.ThreadPoolExecutor(6) as pool: got = list(pool.map(lambda c: H(*c[0]
 for (a, say), (code, text) in zip(cases, got): assert code and say in text and 'Traceback' not in text and len(text) < 400, (a, code, text[-500:])
 assert {f: read(f) for f in os.listdir() if os.path.isfile(f)} == before, set(os.listdir()) ^ set(before)
 
-# 생각하지 못한 오류도 한 줄로. HANGUL_DOCS_DEBUG=1이면 그대로 보인다
+# 생각하지 못한 오류도 한 줄로. HANGUL_HAJIN_DEBUG=1이면 그대로 보인다
 err = '앞글\nTraceback (most recent call last):\n  File "a.py"\nKeyError: 1\n'
 hangul.DEBUG = False; assert hangul.brief(err).startswith('앞글\n생각하지 못한 오류로 멈춤: KeyError: 1\n') and hangul.brief('됨\n') == '됨\n'
 hangul.DEBUG = True; assert hangul.brief(err) == err
@@ -64,7 +64,7 @@ if importlib.util.find_spec('PIL'):
 
 # 저장한 내 정보의 값은 어느 명령의 글에도 나오지 않는다. 가려서 보인 경로를 다음 명령에 그대로 옮겨 써도 된다
 os.mkdir('정보'); put('정보/profile.json', json.dumps({'성명': '남궁하늘', '연락처': '01077771234', '주소': '가상시 모의구 시험로 77, 101동 202호'}, ensure_ascii=False))
-os.mkdir('남궁하늘_서류'); put('값.json', json.dumps({'cells': {'담당자': '{{내:성명}}', '학교명': '{{내:주소}}', '학생 수': '{{내:성명}} 010-7777-1234'}}, ensure_ascii=False)); me = {'HANGUL_DOCS_HOME': os.path.abspath('정보')}; at = '{{내:성명}}_서류/'
+os.mkdir('남궁하늘_서류'); put('값.json', json.dumps({'cells': {'담당자': '{{내:성명}}', '학교명': '{{내:주소}}', '학생 수': '{{내:성명}} 010-7777-1234'}}, ensure_ascii=False)); me = {'HANGUL_HAJIN_HOME': os.path.abspath('정보')}; at = '{{내:성명}}_서류/'
 with open('남궁하늘_서류/쓰기.py', 'w', encoding='utf-8') as f: f.write('import sys; print("남궁하늘", sys.argv[1:]); sys.exit("남궁 하늘")')
 runs = [['fill', '양식.hwpx', at + '결과.hwpx', '값.json'], ['fill', '양식.hwpx', at + '결과.hwpx', '값.json'], ['inspect', at + '결과.hwpx', '--full'], ['map', at + '결과.hwpx'], ['unnest', at + '결과.hwpx', at + '풂.hwpx'], ['check', at + '결과.hwpx', '--base', '양식.hwpx'], ['diff', '양식.hwpx', at + '결과.hwpx'], ['memos', at + '결과.hwpx'], ['inspect', at + '없음.hwpx']]
 if hangul.rhwp_there(): runs.append(['pdf', at + '결과.hwpx'])

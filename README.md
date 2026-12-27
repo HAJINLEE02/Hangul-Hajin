@@ -1,4 +1,4 @@
-# hangul-docs — 한글 문서 스킬
+# Hangul-Hajin — 한글 문서 스킬
 
 Claude Code가 한글(hwp·hwpx) 문서를 쓰고, 채우고, 고치게 하는 스킬입니다. 맥, 윈도, 리눅스에서 씁니다. 한글 프로그램이 없어도 문서를 만들 수 있습니다.
 
@@ -20,26 +20,26 @@ Claude Code가 한글(hwp·hwpx) 문서를 쓰고, 채우고, 고치게 하는 �
 ### Claude에게 맡기기
 
 1. Claude Code를 엽니다.
-2. `hangul-docs.zip`을 대화창에 끌어다 놓고 말합니다. 끌어다 놓기가 안 되면 파일이 있는 경로를 적습니다.
+2. 아래 글을 그대로 붙여 넣습니다.
 
-   > 이 압축 파일을 풀어서 안에 든 `hangul-docs` 폴더를 홈 폴더의 `.claude/skills`에 넣어 줘. `.claude/skills/hangul-docs/SKILL.md`가 되어야 해. 그다음 `hangul.py setup`까지 실행해 줘.
+   > https://github.com/HAJINLEE02/Hangul-Hajin 를 홈 폴더의 `.claude/skills/hangul-hajin`에 받아 줘. `.claude/skills/hangul-hajin/SKILL.md`가 있어야 해. 그다음 `hangul.py setup`까지 실행해 줘.
 
 3. 「설치 끝」이 나오면 새 대화를 엽니다.
 
 ### 직접 하기
 
-1. 압축을 풀고 `hangul-docs` 폴더를 `.claude` 폴더 안의 `skills` 폴더에 넣습니다. `hangul-docs` 바로 안에 `SKILL.md`가 있어야 합니다. `skills` 폴더가 없으면 만듭니다. `.claude` 폴더가 없으면 Claude Code를 한 번 실행합니다.
+1. [hangul-hajin.zip](https://github.com/HAJINLEE02/Hangul-Hajin/releases/latest/download/hangul-hajin.zip)을 받습니다. 압축을 풀고 `hangul-hajin` 폴더를 `.claude` 폴더 안의 `skills` 폴더에 넣습니다. `hangul-hajin` 바로 안에 `SKILL.md`가 있어야 합니다. `skills` 폴더가 없으면 만듭니다. `.claude` 폴더가 없으면 Claude Code를 한 번 실행합니다.
    - 맥: Finder에서 Cmd+Shift+G를 누르고 `~/.claude`를 넣으면 숨김 폴더가 열립니다.
    - 윈도: 탐색기 주소창에 `%USERPROFILE%\.claude`를 넣습니다.
 2. 설치 명령을 실행합니다. 마지막 줄에 「설치 끝」이 나오면 됩니다.
-   - 맥·리눅스: 「터미널」 앱을 열고 `python3 ~/.claude/skills/hangul-docs/hangul.py setup`
-   - 윈도: 시작 메뉴에서 「PowerShell」을 열고 `py "$env:USERPROFILE\.claude\skills\hangul-docs\hangul.py" setup`. `py`가 없다고 나오면 `python`으로 바꿔 씁니다.
+   - 맥·리눅스: 「터미널」 앱을 열고 `python3 ~/.claude/skills/hangul-hajin/hangul.py setup`
+   - 윈도: 시작 메뉴에서 「PowerShell」을 열고 `py "$env:USERPROFILE\.claude\skills\hangul-hajin\hangul.py" setup`. `py`가 없다고 나오면 `python`으로 바꿔 씁니다.
 3. Claude Code에서 새 대화를 엽니다.
 
 | 설치 끝에 나온 글 | 뜻과 할 일 |
 |---|---|
 | 설치 끝 | 모두 됩니다 |
-| 설치했지만 시험이 틀렸음 | 그 위에 「틀림」이라고 적힌 기능이 이 컴퓨터에서 바르게 돌지 않습니다. 나온 글을 이 파일을 준 사람에게 보내 주세요 |
+| 설치했지만 시험이 틀렸음 | 그 위에 「틀림」이라고 적힌 기능이 이 컴퓨터에서 바르게 돌지 않습니다. 나온 글을 [Issues](https://github.com/HAJINLEE02/Hangul-Hajin/issues)에 남겨 주세요 |
 | 설치 끝 (새 문서 만들기 안 됨) | 양식 채우기만 됩니다. 바로 윗줄의 「주의」가 파이썬 때문이라고 하면 파이썬 3.10 이상을 설치하고, 꾸러미 때문이라고 하면 인터넷을 확인하세요. 그다음 `setup`을 다시 실행하세요 |
 | 설치 끝 (rhwp 없음) | hwpx 양식은 채울 수 있습니다. hwp 변환, 미리보기, 넘침 검사, 새 문서의 쪽 채움과 차례 쪽 번호는 안 됩니다. 인터넷을 확인하고 `setup`을 다시 실행하세요 |
 
@@ -47,12 +47,12 @@ Claude Code가 한글(hwp·hwpx) 문서를 쓰고, 채우고, 고치게 하는 �
 
 양식에 되풀이해 쓰는 성명, 연락처, 학교 같은 것을 한 번 저장해 두면 Claude가 알맞은 칸에 넣습니다. 처음에는 비어 있습니다.
 
-- 맥·리눅스: `python3 ~/.claude/skills/hangul-docs/hangul.py profile ask`
-- 윈도: `py "$env:USERPROFILE\.claude\skills\hangul-docs\hangul.py" profile ask`
+- 맥·리눅스: `python3 ~/.claude/skills/hangul-hajin/hangul.py profile ask`
+- 윈도: `py "$env:USERPROFILE\.claude\skills\hangul-hajin\hangul.py" profile ask`
 
 터미널에서 직접 적으면 적은 값이 대화에 남지 않습니다. 서명은 PNG 그림으로 준비하고 Claude에게 「이 그림을 내 서명으로 저장해 줘」라고 말합니다. 배경이 투명하면 가장 좋습니다.
 
-- 정보는 홈 폴더의 `.hangul-docs`에만 저장합니다. 이 스킬 폴더에는 들어가지 않으므로, 스킬을 다른 사람에게 줘도 정보는 가지 않습니다.
+- 정보는 홈 폴더의 `.hangul-hajin`에만 저장합니다. 이 스킬 폴더에는 들어가지 않으므로, 스킬을 다른 사람에게 줘도 정보는 가지 않습니다.
 - 암호화하지 않습니다. 여럿이 한 계정을 쓰는 컴퓨터에서는 저장하지 마세요.
 - 주민등록번호 뒷자리, 계좌번호, 카드번호, 비밀번호는 저장되지 않습니다. 양식에 직접 쓰세요.
 - 서명은 넣어 달라고 말할 때만 넣습니다. 다른 사람의 자리로 보이면 멈추고 묻습니다. 넣은 자리는 내기 전에 직접 확인하세요.
@@ -60,14 +60,14 @@ Claude Code가 한글(hwp·hwpx) 문서를 쓰고, 채우고, 고치게 하는 �
 
 ## 쓸수록 맞춰집니다
 
-결과를 고쳐 달라고 하면, 다음에도 쓸 규칙을 홈 폴더의 `.hangul-docs/rules.md`에 한 줄로 적습니다. 다음 문서부터 그 규칙을 먼저 따릅니다. 파일을 열어 직접 고치거나 지워도 됩니다.
+결과를 고쳐 달라고 하면, 다음에도 쓸 규칙을 홈 폴더의 `.hangul-hajin/rules.md`에 한 줄로 적습니다. 다음 문서부터 그 규칙을 먼저 따릅니다. 파일을 열어 직접 고치거나 지워도 됩니다.
 
 ## 견본으로 시험해 보기
 
 맥·리눅스:
 
 ```
-cd ~/.claude/skills/hangul-docs
+cd ~/.claude/skills/hangul-hajin
 python3 hangul.py fill examples/form.hwpx ~/견본양식.hwpx examples/values.json
 python3 hangul.py pdf ~/견본양식.hwpx
 python3 hangul.py new examples/report.json ~/견본보고서.hwpx
@@ -77,7 +77,7 @@ python3 hangul.py pdf ~/견본보고서.hwpx
 윈도(PowerShell):
 
 ```
-cd "$env:USERPROFILE\.claude\skills\hangul-docs"
+cd "$env:USERPROFILE\.claude\skills\hangul-hajin"
 py hangul.py fill examples/form.hwpx "$env:USERPROFILE\견본양식.hwpx" examples/values.json
 py hangul.py pdf "$env:USERPROFILE\견본양식.hwpx"
 py hangul.py new examples/report.json "$env:USERPROFILE\견본보고서.hwpx"
@@ -103,14 +103,14 @@ py hangul.py pdf "$env:USERPROFILE\견본보고서.hwpx"
 | 윈도 서버(GitHub의 시험용 컴퓨터), 파이썬 3.10·3.13 | 설치, 견본, 새 문서 만들기, hwp 변환, 한국어 명령 창에서 내 정보 적기, 한글과 빈칸이 든 폴더 |
 | 우분투 리눅스(GitHub의 시험용 컴퓨터), 파이썬 3.10·3.13 | 설치, 견본, 새 문서 만들기, hwp 변환 |
 
-한글 프로그램이 깔린 개인 윈도 컴퓨터에서는 아직 확인하지 못했습니다. `setup` 끝의 시험에서 「틀림」이 나오면 그 글을 이 파일을 준 사람에게 보내 주세요.
+한글 프로그램이 깔린 개인 윈도 컴퓨터에서는 아직 확인하지 못했습니다. `setup` 끝의 시험에서 「틀림」이 나오면 그 글을 [Issues](https://github.com/HAJINLEE02/Hangul-Hajin/issues)에 남겨 주세요. Issues는 누구나 봅니다. 개인정보가 든 문서나 글은 올리지 마세요.
 
 `SKILL.md`와 `guide` 폴더는 Claude가 읽는 설명서입니다. 사람은 읽지 않아도 됩니다.
 
 ## 지우기
 
-1. `.claude/skills/hangul-docs` 폴더를 지웁니다.
-2. 저장한 내 정보, 서명, 규칙까지 지우려면 홈 폴더의 `.hangul-docs` 폴더도 지웁니다.
+1. `.claude/skills/hangul-hajin` 폴더를 지웁니다.
+2. 저장한 내 정보, 서명, 규칙까지 지우려면 홈 폴더의 `.hangul-hajin` 폴더도 지웁니다.
 
 다른 곳에는 아무것도 설치하지 않습니다.
 
