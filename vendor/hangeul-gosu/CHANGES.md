@@ -1,13 +1,13 @@
 # 원본과 다른 점
 
-원본: https://github.com/yoorrard/hangeul-gosu (커밋 658db25, 2026-12-11, MIT, 저작권자 유영재 yoorrard). 원본의 저작권 표시와 허가 글은 `LICENSE`에 그대로 있다.
+원본: https://github.com/yoorrard/hangeul-gosu (3.9.0, 커밋 658db25, 2026-12-11, MIT, 저작권자 유영재 yoorrard). 원본의 저작권 표시와 허가 글은 `LICENSE`에 그대로 있다.
 
 - 고친 파일
   - `engine/hwpx.py`, `engine/deco.py`: 논문 표의 유의수준 별표(`0.21**`)를 굵게 표시로 읽지 않는다.
   - `tools/toc.py`, `tools/pagetext.py`: 차례의 쪽 번호를 찾을 때 줄 전체가 제목인 곳을 먼저 찾는다. 원본은 본문 속의 같은 낱말(「결과」)을 제목으로 볼 때가 있다. 제목과 같은 머리말은 세지 않는다.
   - `tools/build.py`, `tools/like.py`, `tools/fill_form.py`: 윈도 메모장이 붙이는 BOM이 있어도 읽는다. `build.py`는 `figure`와 `photo`의 상대 경로를 설계서가 있는 폴더에서 찾는다.
   - `tools/autofit.py`, `tools/check_all.py`, `tools/pagetext.py`, `tools/tails.py`, `tools/toc.py`: 폴더나 파일 이름에 대괄호(`[초안]`)가 있어도 쪽 그림을 찾는다.
-  - `tools/check_all.py`: 만들 때의 기록이 없는 문서에서는 많이 빈 쪽을 「살펴볼 것」으로 알린다(표지와 차례일 수 있다).
+  - `tools/check_all.py`: 만들 때의 기록이 없는 문서에서는 많이 빈 쪽을 「살펴볼 것」으로 알린다(표지와 차례일 수 있다). 점검표의 경로를 이 묶음의 자리로 적는다.
   - `tools/check_refs.py`: 「기관 이름. (2027)」처럼 이름 뒤에 마침표가 있는 참고문헌도 본문 인용과 맞춘다.
   - `engine/hwpx.py`: 글 속의 줄바꿈을 한글의 줄바꿈 표시(`lineBreak`)로 저장하고, 윈도에서도 파일의 줄 끝을 바꾸지 않는다. 원본으로 윈도에서 만든 문서는 한글에서 그 자리의 줄이 두 번 바뀐다.
   - `engine/hwpx.py`: `*기울임*`을 기울임 글자로 쓴다(APA 참고문헌의 책·학술지 이름).

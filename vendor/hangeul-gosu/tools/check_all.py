@@ -168,5 +168,5 @@ for name, fix, warn, note in rows:
 print('-' * 78)
 tf, tw = sum(r[1] for r in rows), sum(r[2] for r in rows)
 print(f'고칠 것 {tf} · 살펴볼 것 {tw} | 자세한 결과: {src}.check.txt')
-print('도구가 못 보는 것은 rules/checklist.md로 눈으로 보고, 마지막에 한글에서 쪽수·쪽 시작·줄 나눔을 확인한다.')
+print('도구가 못 보는 것은 vendor/hangeul-gosu/rules/checklist.md로 눈으로 보고, 마지막에 한글에서 쪽수·쪽 시작·줄 나눔을 확인한다.')
 sys.exit(1 if tf else 0)

@@ -22,3 +22,4 @@ SOFTWARE.
 
 vendor/hangeul-gosu와 examples/form.hwpx는 hangeul-gosu(https://github.com/yoorrard/hangeul-gosu)의
 것이거나 그 도구로 만든 것이다. 저작권 표시와 조건은 vendor/hangeul-gosu/LICENSE에 있다.
+그 안의 Lucide 아이콘(ISC, 일부는 MIT)의 표시와 조건은 vendor/hangeul-gosu/assets/LUCIDE-LICENSE.txt에 있다.

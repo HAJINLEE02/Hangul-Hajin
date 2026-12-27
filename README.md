@@ -84,7 +84,7 @@ py hangul.py new examples/report.json "$env:USERPROFILE\견본보고서.hwpx"
 py hangul.py pdf "$env:USERPROFILE\견본보고서.hwpx"
 ```
 
-홈 폴더에 채운 신청서 한 쪽과 보고서 네 쪽의 미리보기 PDF가 나옵니다. 견본의 이름과 수치는 지어낸 것입니다. 다시 해 볼 때는 명령 끝에 `--force`를 붙입니다.
+홈 폴더에 채운 신청서 한 쪽과 보고서 네 쪽의 미리보기 PDF가 나옵니다. 견본의 이름과 수치는 지어낸 것입니다. 화면에는 점검한 내용도 나옵니다. 「고칠 것 0」이면 잘 된 것입니다. 「살펴볼 것」은 Claude나 사람이 한 번 읽어 볼 곳입니다. 자세한 점검 결과는 보고서 옆의 `.check.txt` 파일에 있습니다. 다시 해 볼 때는 명령 끝에 `--force`를 붙입니다.
 
 ## 알아 둘 것
 
@@ -92,7 +92,7 @@ py hangul.py pdf "$env:USERPROFILE\견본보고서.hwpx"
 - 결과는 hwpx입니다. hwp가 꼭 필요하면 한글에서 「다른 이름으로 저장 → HWP」로 저장하세요.
 - 한글 메모는 hwpx에서만 읽습니다. 메모가 든 hwp를 받았으면 한글에서 「다른 이름으로 저장 → HWPX」로 저장해서 주세요.
 - hwp 양식은 hwpx로 바꿔서 채웁니다. 원본과 똑같이 바꾸지 못하면 멈춥니다.
-- 도구는 문서를 인터넷으로 보내지 않습니다. 설치할 때와, 처음 보는 글꼴이 든 문서를 미리 볼 때 필요한 파일만 받습니다. 인터넷이 없으면 비슷한 글꼴로 보여 줍니다. 다만 Claude가 읽은 내용은 Claude 서비스로 전달됩니다.
+- 도구는 문서를 인터넷으로 보내지 않습니다. 설치할 때와, 처음 보는 글꼴이 든 문서를 미리 볼 때 필요한 파일만 받습니다. 글꼴을 받지 않게 하려면 환경 변수 `RHWP_WEBFONT_OFFLINE=1`을 줍니다. 그때와 인터넷이 없을 때는 비슷한 글꼴로 보여 줍니다. 다만 Claude가 읽은 내용은 Claude 서비스로 전달됩니다.
 - Claude가 쓴 글의 사실과 출처는 내기 전에 직접 확인하세요. 학교나 기관의 AI 사용 규정도 따르세요.
 
 ## 확인한 환경
@@ -118,9 +118,10 @@ py hangul.py pdf "$env:USERPROFILE\견본보고서.hwpx"
 
 | 이름 | 쓰는 곳 | 라이선스 |
 |---|---|---|
-| [hangeul-gosu](https://github.com/yoorrard/hangeul-gosu) 3.8.0, 유영재(yoorrard) | 새 문서 엔진, 표 줄 채우기, 점검(`vendor/hangeul-gosu`). 고친 곳은 그 폴더의 `CHANGES.md`에 있음 | MIT |
+| [hangeul-gosu](https://github.com/yoorrard/hangeul-gosu) 3.9.0(커밋 658db25), 유영재(yoorrard) | 새 문서 엔진, 표 줄 채우기, 점검(`vendor/hangeul-gosu`). 고친 곳은 그 폴더의 `CHANGES.md`에 있음 | MIT |
 | [Lucide](https://lucide.dev) 아이콘 | 새 문서의 아이콘(hangeul-gosu에 들어 있음) | ISC |
 | [rhwp](https://github.com/edwardkim/rhwp) 0.9.1 | hwp 변환, 넘침 검사, 미리보기. `setup`이 확인값을 대조하고 받음 | MIT |
+| 글꼴(함초롬바탕·돋움, Pretendard, Noto Sans KR 등) | 미리보기. 이 저장소에는 없음. rhwp가 문서에 든 글꼴을 글꼴 배포 서버(jsDelivr)에서 받아 이 폴더의 `.tools`에 둠 | 각 글꼴의 이용 조건 |
 | lxml, Pillow, resvg-py, NumPy, qrcode, olefile, pypdf, xlrd | `setup`이 받는 파이썬 꾸러미 | 각 꾸러미의 라이선스 |
 
 이 스킬은 MIT 라이선스입니다. 한글과컴퓨터와 관계가 없습니다.
