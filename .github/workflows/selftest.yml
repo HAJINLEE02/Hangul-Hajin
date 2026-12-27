@@ -1,0 +1,49 @@
+name: selftest
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      os: { description: '시험할 컴퓨터(JSON 목록)', default: '["windows-latest","ubuntu-latest","macos-latest"]' }
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 비공개 저장소에서는 맥의 사용 시간이 10배로 계산된다. 맥은 손으로 돌릴 때만 넣는다
+        os: ${{ fromJSON(inputs.os || '["windows-latest","ubuntu-latest"]') }}
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    # 한글과 빈칸이 든 경로에서 돌린다(윈도의 사용자 폴더 이름이 한글인 사람이 많다)
+    defaults: { run: { working-directory: '홍 길동/hangul-docs' } }
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: '홍 길동/hangul-docs' }
+      - uses: actions/setup-python@v7
+        with: { python-version: '${{ matrix.python }}' }
+      - run: python hangul.py setup
+      - run: python hangul.py selftest --all
+        if: always()
+      - run: python hangul.py fill examples/form.hwpx ../견본양식.hwpx examples/values.json
+        if: always()
+      - run: python hangul.py check ../견본양식.hwpx --base examples/form.hwpx
+        if: always()
+      - run: python hangul.py pdf ../견본양식.hwpx
+        if: always()
+      - run: python hangul.py new examples/report.json ../견본보고서.hwpx
+        if: always()
+      - run: python hangul.py pdf ../견본보고서.hwpx
+        if: always()
+      - name: 윈도의 옛 창(PowerShell 5.1)과 한국어 명령 창(코드 페이지 949)
+        if: always() && runner.os == 'Windows'
+        shell: powershell
+        run: |
+          chcp 949
+          py hangul.py map ..\견본양식.hwpx
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmd /c "chcp 949 & py hangul.py inspect ..\견본양식.hwpx > ..\견본_표.txt"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'result-${{ matrix.os }}-${{ matrix.python }}', path: '홍 길동/견본*' }
