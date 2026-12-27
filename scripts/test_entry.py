@@ -47,6 +47,13 @@ if os.path.exists(hangul.FULL) and hangul.rhwp_there():      # 쪽 채움이 결
     code, text = H('tool', 'autofit', '만들기.py', '글.hwpx', '--tails'); assert not code and all(read(f) == '내 파일'.encode() for f in mine), text
     code, text = H('tool', 'toc', '만들기.py', '글.hwpx'); assert '이미 있는' not in text and 'b.toc()가 없습니다' in text, text
     code, text = H('proof', '글.hwpx'); assert '점검: 글.hwpx' in text and 'doc.hwpx' not in text + read('글.hwpx.check.txt').decode(), text
+# hwp 양식도 바꾸고 채운다. 견본 양식을 hwp로 만들어 쓴다. 본문이 hwpx를 채운 것과 같아야 한다
+if hangul.rhwp_there():
+    sys.path.insert(0, hangul.SCRIPTS); import kit
+    shutil.copyfile(FORM, 'form.hwpx'); r = kit.run([kit.rhwp(), 'convert', 'form.hwpx', 'form.hwp']); assert os.path.exists('form.hwp'), r.stderr
+    os.rename('form.hwp', '한글 양식.hwp'); vals = os.path.join(ROOT, 'examples', 'values.json')
+    for a in (['convert', '한글 양식.hwp', '바꿈.hwpx'], ['fill', '한글 양식.hwp', '채움1.hwpx', vals], ['fill', '양식.hwpx', '채움2.hwpx', vals]): rc, said = H(*a); assert rc == 0, (a, said)
+    for a in (['바꿈.hwpx', '양식.hwpx'], ['채움1.hwpx', '채움2.hwpx']): rc, said = H('diff', *a); assert rc == 0 and '글이 같음' in said, (a, said)
 # 긴 그림은 쪽 본문의 높이를 넘지 않는다. 넓은 그림은 칸 너비에 맞춘다
 if importlib.util.find_spec('PIL'):
     from PIL import Image

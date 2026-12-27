@@ -28,7 +28,7 @@
 양식과 파일 자리에는 hwp와 hwpx를 모두 쓸 수 있다. 「.hwpx」라고 적은 자리는 hwpx만 된다. 원본은 덮어쓰지 않는다.
 결과 파일이 이미 있으면 멈춘다. 덮어써도 되면 명령 끝에 --force를 붙인다. 저장한 내 정보의 값은 화면에 {{내:항목}}으로 보인다. 윈도에서는 python3 대신 py를 쓴다.
 """
-import hashlib, json, os, platform, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
+import hashlib, json, os, platform, re, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -287,6 +287,10 @@ def new_doc_test(say):
         with open(os.path.join(src, '설계서.json'), 'w', encoding='utf-8-sig') as f: json.dump(spec, f, ensure_ascii=False)
         r = gosu([os.path.join(SCRIPTS, 'new_doc.py'), os.path.join(src, '설계서.json'), os.path.join(out, '[초안] 견본.hwpx')], **say)
         want = ['만듦 → '] + ['차례: 쪽 번호를 넣음', '고칠 것 0 '] * rhwp_there()
+        made = os.path.join(out, '[초안] 견본.hwpx')
+        if os.path.exists(made):                          # 글 속의 줄바꿈을 그대로 두면, 윈도에서 만든 문서는 한글에서 줄이 두 번 바뀐다
+            with zipfile.ZipFile(made) as z: x = z.read('Contents/section0.xml')
+            if b'\r' in x or re.search(rb'<hp:t>[^<]*\n', x) or b'<hp:lineBreak/>' not in x: r.returncode = 1; r.stdout += '\n표지의 줄바꿈이 줄바꿈 표시로 바뀌지 않음'
         if not all(w in r.stdout for w in want) or sorted(os.listdir(out)) != ['[초안] 견본.hwpx', '[초안] 견본.hwpx.check.txt']: r.returncode = 1; r.stdout += f'\n나와야 할 글: {want}, 남은 파일: {os.listdir(out)}'
         return r
 

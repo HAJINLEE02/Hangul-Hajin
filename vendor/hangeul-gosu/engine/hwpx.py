@@ -462,7 +462,7 @@ class Doc:
                 xml.append(f'<hp:run charPrIDRef="{c}"><hp:t><hp:tab width="0" leader="3" type="2"/></hp:t></hp:run>')
             else:
                 # U+00A0 = 묶음 빈칸(줄 끝에서 앞뒤 낱말이 갈라지지 않음)
-                xml.append(f'<hp:run charPrIDRef="{c}"><hp:t>{escape(t).replace(chr(160), "<hp:nbSpace/>").replace(LB, "<hp:lineBreak/>")}</hp:t></hp:run>')
+                xml.append(f'<hp:run charPrIDRef="{c}"><hp:t>{re.sub(chr(13) + "?" + chr(10) + "|" + LB, "<hp:lineBreak/>", escape(t).replace(chr(160), "<hp:nbSpace/>"))}</hp:t></hp:run>')
         if not xml:
             xml.append(f'<hp:run charPrIDRef="{self.cp(size, color, bold, None, font)}"><hp:t/></hp:run>')
         return ''.join(xml)
@@ -1051,7 +1051,7 @@ class Doc:
         append('charProperties', self.cp_xml, 'charPr')
         append('paraProperties', self.pp_xml, 'paraPr')
         append('borderFills', self.bf_xml, 'borderFill')
-        open(os.path.join(work, 'Contents/header.xml'), 'w', encoding='utf-8').write(h)
+        open(os.path.join(work, 'Contents/header.xml'), 'w', encoding='utf-8', newline='\n').write(h)
         # 그림
         items = []
         for item, path, ext in self.images:
@@ -1071,18 +1071,18 @@ class Doc:
                           ('creator', meta.get('creator', '')), ('CreatedDate', now), ('ModifiedDate', now)):
             hpf = re.sub(r'<opf:meta name="%s" content="text"(?:/>|>.*?</opf:meta>)' % name,
                          lambda m, n=name, v=val: f'<opf:meta name="{n}" content="text">{escape(str(v))}</opf:meta>' if v else f'<opf:meta name="{n}" content="text"/>', hpf)
-        open(hpf_path, 'w', encoding='utf-8').write(hpf)
+        open(hpf_path, 'w', encoding='utf-8', newline='\n').write(hpf)
         # 본문
         sec = open(os.path.join(self.tdir, 'Contents/section0.xml'), encoding='utf-8').read()
         head_end = sec.find('>', sec.find('<hs:sec')) + 1
         sec_open = sec[:head_end]
         xml = sec_open + sec_head_xml + ''.join(self.body) + '</hs:sec>'
-        open(os.path.join(work, 'Contents/section0.xml'), 'w', encoding='utf-8').write(xml)
+        open(os.path.join(work, 'Contents/section0.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
         # 미리보기 글
         import html as _html
         txt = _html.unescape(re.sub(r'<[^>]+>', '', ''.join(self.body)))[:1000]
         os.makedirs(os.path.join(work, 'Preview'), exist_ok=True)      # 빈 폴더는 저장소·압축에서 빠지므로 여기서 만든다
-        open(os.path.join(work, 'Preview/PrvText.txt'), 'w', encoding='utf-8').write(txt)
+        open(os.path.join(work, 'Preview/PrvText.txt'), 'w', encoding='utf-8', newline='\n').write(txt)
         # 묶기: mimetype 먼저, 무압축
         if os.path.exists(out_path):
             os.remove(out_path)

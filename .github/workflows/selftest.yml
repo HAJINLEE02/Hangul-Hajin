@@ -38,12 +38,17 @@ jobs:
       - name: 윈도의 옛 창(PowerShell 5.1)과 한국어 명령 창(코드 페이지 949)
         if: always() && runner.os == 'Windows'
         shell: powershell
+        # 이 글에는 한글을 쓰지 않는다. PowerShell 5.1은 BOM이 없는 글의 한글을 깨뜨린다. 한글 이름은 폴더에서 읽는다
         run: |
           chcp 949
-          py hangul.py map ..\견본양식.hwpx
+          $form = (Get-ChildItem .. -Filter *.hwpx | Sort-Object Length)[0].FullName
+          py hangul.py map $form
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cmd /c "chcp 949 & py hangul.py inspect ..\견본양식.hwpx > ..\견본_표.txt"
+          cmd /c "chcp 949 & py hangul.py inspect examples\form.hwpx > ..\inspect_949.txt"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          py -m pip install -q pywinpty
+          py .github\win_console.py
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: 'result-${{ matrix.os }}-${{ matrix.python }}', path: '홍 길동/견본*' }
+        with: { name: 'result-${{ matrix.os }}-${{ matrix.python }}', path: "홍 길동/견본*\n홍 길동/*.txt" }
